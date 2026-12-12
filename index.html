@@ -155,7 +155,7 @@ let h='<div class="week"><span class="hrs">'+w.h+'</span><h3>Week '+w.w+badge+'<
 w.i.forEach(it=>h+="<li>"+it+"</li>");
 h+="</ul>";
 const ds=DAYS[w.w]||[];
-h+='<details class="days"><summary>📅 Day-by-day plan ('+ds.length+' days)</summary><table class="dayt">';
+h+='<details class="days" open><summary>📅 Day-by-day plan ('+ds.length+' days)</summary><table class="dayt">';
 ds.forEach((day,di)=>{
 const k="d"+w.w+"_"+di;
 h+='<tr><td class="dcol"><label class="daychk"><input type="checkbox" data-day="'+k+'" '+(state[k]?"checked":"")+'>'+day.lab+'</label><br><small class="dtot">'+day.tot+'</small></td><td class="ditems">';
