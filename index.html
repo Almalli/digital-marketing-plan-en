@@ -131,16 +131,17 @@ const KEY="dmplan_en_2026";
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 var state={},optState={},optOpen=false;try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){}try{optState=JSON.parse(localStorage.getItem(KEY+"_opt")||"{}")||{};}catch(e){}
 var tryMig=function(){
-if(state["mig"])return;
+if(!state["mig"]){
 var n=0;var map={};
 for(const k in state){
   if(MIG.hasOwnProperty(k)){map[k]=MIG[k];n++;}
 }
-if(!n){state["mig"]=1;localStorage.setItem(KEY,JSON.stringify(state));return;}
-for(const k in map){ delete state[k]; map[k].forEach(x=>{ if(/^o31_/.test(x))optState[x]=1; else state[x]=1; }); }
+if(n){for(const k in map){ delete state[k]; map[k].forEach(x=>{ if(/^o31_/.test(x))optState[x]=1; else state[x]=1; }); }}
 state["mig"]=1;
 localStorage.setItem(KEY,JSON.stringify(state));
 localStorage.setItem(KEY+"_opt",JSON.stringify(optState));
+}
+if(!state["mig2"]){if(state["o6_6"]){delete state["o6_6"];state["o6_6p0"]=1;state["o6_6p1"]=1;state["o6_6p2"]=1;}state["mig2"]=1;localStorage.setItem(KEY,JSON.stringify(state));}
 };
 var optLec=function(k){optState[k]=optState[k]||0;};
 var toggleOpt=function(){
